@@ -22,6 +22,22 @@ app.get("/ask", async (req, res) => {
   res.json({ result: response.text });
 });
 
+app.post("/ask", async (req, res) => {
+  const { prompt } = req.body;
+
+  if (!prompt) {
+    res.status(400).json({ error: "Missing 'prompt' in request body" });
+    return;
+  }
+
+  const response = await ai.models.generateContent({
+    model: "gemini-3-flash-preview",
+    contents: prompt,
+  });
+
+  res.json({ result: response.text });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
