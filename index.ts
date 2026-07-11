@@ -1,14 +1,12 @@
-import { GoogleGenAI } from "@google/genai";
-async function main() {
+import express from "express";
 
-  const ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY, 
-  });
+const app = express();
+const PORT = 3000;
 
-  const response = await ai.models.generateContent({
-    model: "gemini-3-flash-preview",
-    contents: "what is an apple?",
-  });
-  console.log(response.text);
-}
-main();
+app.get("/hello", (req, res) => {
+  res.json({ message: "Hello World" });
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});

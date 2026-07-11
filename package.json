@@ -5,6 +5,8 @@
     "start": "node --env-file=.env index.ts"
   },
   "dependencies": {
-    "@google/genai": "^1.46.0"
+    "@google/genai": "^1.46.0",
+    "@types/express": "^5.0.6",
+    "express": "^5.2.1"
   }
 }
