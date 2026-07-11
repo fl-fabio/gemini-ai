@@ -1,14 +1,15 @@
 import { GoogleGenAI } from "@google/genai";
-async function main() {
 
-  const ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY, 
-  });
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY, 
+});
 
-  const response = await ai.models.generateContent({
-    model: "gemini-3-flash-preview",
-    contents: "what is an apple?",
-  });
-  console.log(response.text);
-}
-main();
+// First Turn
+const interaction1 = await ai.interactions.create({
+  model: "gemini-3-flash-preview",
+  input: "What are the three most used JavaScript frameworks?",
+  system_instruction: "My Name is Fabio",
+});
+
+const output = interaction1.outputs?.find((o) => o.type === "text");
+console.log(output?.text);
