@@ -7,7 +7,16 @@ async function main() {
 
   const response = await ai.models.generateContent({
     model: "gemini-3-flash-preview",
-    contents: "what is an apple?",
+    //contents: "Tell me the latest political news in the world. Answer in italian and provide the date and the source for each news",
+    contents: "Get Latest Courses from https://www.learnbydo.ing",
+    config: {
+      tools: [
+        {
+          //googleSearch: {},
+          urlContext: {}
+        },
+      ],
+    },
   });
   console.log(response.text);
 }
