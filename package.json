@@ -1,0 +1,10 @@
+{
+  "name": "gemini-workshop",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env index.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.46.0"
+  }
+}
