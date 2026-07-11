@@ -2,7 +2,8 @@
   "name": "gemini-workshop",
   "type": "module",
   "scripts": {
-    "start": "node --env-file=.env index.ts"
+    "start": "node --env-file=.env index.ts",
+    "gemini": "node --env-file=.env index_hello_gemini.ts"
   },
   "dependencies": {
     "@google/genai": "^1.46.0"
